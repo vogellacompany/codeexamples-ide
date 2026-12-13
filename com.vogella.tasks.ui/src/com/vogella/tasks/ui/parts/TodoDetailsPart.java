@@ -95,7 +95,7 @@ public class TodoDetailsPart {
 			fields.forEach((k, v) -> dbc.bindValue(v, BeanProperties.value(k).observeDetail(observableTodo)));
 
 			// set a dirty state if one of the bindings is changed
-			dbc.getBindings().forEach(binding -> binding.getTarget().addChangeListener(e -> {
+			dbc.getBindings().forEach(binding -> binding.getTarget().addChangeListener(_ -> {
 				if (!pauseDirtyListener && part != null) {
 					part.setDirty(true);
 				}

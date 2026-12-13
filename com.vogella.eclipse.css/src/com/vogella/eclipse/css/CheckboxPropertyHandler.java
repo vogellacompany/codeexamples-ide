@@ -18,8 +18,7 @@ public class CheckboxPropertyHandler extends AbstractCSSPropertySWTHandler imple
 	@Override
 	protected void applyCSSProperty(Control control, String property, CSSValue value, String pseudo, CSSEngine engine)
 			throws Exception {
-		if (control instanceof Checkbox) {
-			Checkbox checkboxWidget = (Checkbox) control;
+		if (control instanceof Checkbox checkboxWidget) {
 			if (CHECK_COLOR.equalsIgnoreCase(property) && (value.getCssValueType() == CSSValue.CSS_PRIMITIVE_VALUE)) {
 				Color newColor = (Color) engine.convert(value, Color.class, control.getDisplay());
 				checkboxWidget.setCheckColor(newColor);
@@ -34,8 +33,7 @@ public class CheckboxPropertyHandler extends AbstractCSSPropertySWTHandler imple
 	@Override
 	protected String retrieveCSSProperty(Control control, String property, String pseudo, CSSEngine engine)
 			throws Exception {
-		if (control instanceof Checkbox) {
-			Checkbox checkboxWidget = (Checkbox) control;
+		if (control instanceof Checkbox checkboxWidget) {
 			if (CHECK_COLOR.equalsIgnoreCase(property)) {
 				ICSSValueConverter cssValueConverter = engine.getCSSValueConverter(String.class);
 				return cssValueConverter.convert(checkboxWidget.getCheckColor(), engine, null);

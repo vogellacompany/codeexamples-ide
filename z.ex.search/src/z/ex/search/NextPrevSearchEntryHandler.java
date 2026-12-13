@@ -1,6 +1,7 @@
 package z.ex.search;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import org.eclipse.core.commands.AbstractHandler;
 import org.eclipse.core.commands.Command;
@@ -23,12 +24,13 @@ import org.eclipse.ui.handlers.IHandlerService;
 public class NextPrevSearchEntryHandler extends AbstractHandler implements IExecutableExtension {
 	private String searchCommand = IWorkbenchCommandConstants.NAVIGATE_NEXT;
 
+	@Override
 	public Object execute(ExecutionEvent event) throws ExecutionException {
 		IWorkbenchWindow window = HandlerUtil.getActiveWorkbenchWindowChecked(event);
-		ICommandService cs = (ICommandService) window.getService(ICommandService.class);
+		ICommandService cs = window.getService(ICommandService.class);
 
 		Command showView = cs.getCommand(IWorkbenchCommandConstants.VIEWS_SHOW_VIEW);
-		HashMap<String, Object> parms = new HashMap<String, Object>();
+		Map<String, Object> parms = new HashMap<>();
 		parms.put(IWorkbenchCommandConstants.VIEWS_SHOW_VIEW_PARM_ID, "org.eclipse.search.ui.views.SearchView");
 		ParameterizedCommand showSearchView = ParameterizedCommand.generateCommand(showView, parms);
 
@@ -37,17 +39,14 @@ public class NextPrevSearchEntryHandler extends AbstractHandler implements IExec
 			hs.executeCommand(showSearchView, (Event)event.getTrigger());
 			hs.executeCommand(searchCommand, (Event)event.getTrigger());
 			hs.executeCommand(IWorkbenchCommandConstants.WINDOW_ACTIVATE_EDITOR, (Event)event.getTrigger());
-		} catch (NotDefinedException e) {
-			throw new ExecutionException(e.getMessage(), e);
-		} catch (NotEnabledException e) {
-			throw new ExecutionException(e.getMessage(), e);
-		} catch (NotHandledException e) {
+		} catch (NotDefinedException | NotEnabledException | NotHandledException e) {
 			throw new ExecutionException(e.getMessage(), e);
 		}
 
 		return null;
 	}
 
+	@Override
 	public void setInitializationData(IConfigurationElement config,
 			String propertyName, Object data) throws CoreException {
 		if ("previous".equals(data)) {

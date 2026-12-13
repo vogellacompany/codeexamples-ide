@@ -12,8 +12,8 @@ import org.eclipse.core.resources.IWorkspaceRoot;
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.FileLocator;
+import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.IProgressMonitor;
-import org.eclipse.core.runtime.Path;
 import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.jface.viewers.IStructuredSelection;
@@ -26,14 +26,12 @@ import org.osgi.framework.FrameworkUtil;
 
 public class NewTodoProjectWizard extends Wizard implements INewWizard {
 
-    private static final String LINE_BREAK = System.getProperty("line.separator");
-
     private WizardNewProjectCreationPage projectCreationPage;
 
     public NewTodoProjectWizard() {
         setWindowTitle("New project for task");
         Bundle bundle = FrameworkUtil.getBundle(getClass());
-        URL find = FileLocator.find(bundle, new Path("icons/vogella48.jpg"), null);
+        URL find = FileLocator.find(bundle, IPath.fromOSString("icons/vogella48.jpg"), null);
         setDefaultPageImageDescriptor(ImageDescriptor.createFromURL(find));
     }
 
@@ -71,17 +69,12 @@ public class NewTodoProjectWizard extends Wizard implements INewWizard {
     }
 
     private void createTaskFile(IContainer container, String fileName, String id, String dependent, IProgressMonitor monitor) throws CoreException {
-        IFile todoFile = container.getFile(new Path(fileName));
-		// Create some sample contents for the task file
-        StringBuilder sb = new StringBuilder();
-        sb.append("ID: ");
-        sb.append(id);
-        sb.append(LINE_BREAK);
-        sb.append("Summary: Created by project task wizard");
-        sb.append(LINE_BREAK);
-        sb.append("Dependent: ");
-        sb.append(dependent);
-        todoFile.create(sb.toString().getBytes(StandardCharsets.UTF_8), IResource.NONE, monitor);
+        IFile todoFile = container.getFile(IPath.fromOSString(fileName));
+        String content = """
+                ID: %s
+                Summary: Created by project task wizard
+                Dependent: %s""".formatted(id, dependent);
+        todoFile.create(content.getBytes(StandardCharsets.UTF_8), IResource.NONE, monitor);
     }
 
 }

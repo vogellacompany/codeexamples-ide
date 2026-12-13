@@ -24,11 +24,9 @@ public class PerspectiveSwitchAddon {
 		Object newValue = event.getProperty(EventTags.NEW_VALUE);
 
 		// only run this, if the NEW_VALUE is a MPerspective
-		if (!(newValue instanceof MPerspective)) {
+		if (!(newValue instanceof MPerspective perspective)) {
 			return;
 		}
-
-		MPerspective perspective = (MPerspective) newValue;
 
 		// Get the MWindow, where we want to change the label
 		MWindow topLevelWindowOfPerspective = modelService.getTopLevelWindowFor(perspective);

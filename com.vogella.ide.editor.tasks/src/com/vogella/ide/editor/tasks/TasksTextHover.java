@@ -1,5 +1,6 @@
 package com.vogella.ide.editor.tasks;
 
+import org.eclipse.core.runtime.ILog;
 import org.eclipse.jface.text.BadLocationException;
 import org.eclipse.jface.text.IDocument;
 import org.eclipse.jface.text.IRegion;
@@ -23,7 +24,7 @@ public class TasksTextHover implements ITextHover {
 			return document.get(lineOffSet, length);
 			
 		} catch (BadLocationException e) {
-			e.printStackTrace();
+			ILog.get().error("Could not read the hovered line", e);
 		}
 		
 		return "";

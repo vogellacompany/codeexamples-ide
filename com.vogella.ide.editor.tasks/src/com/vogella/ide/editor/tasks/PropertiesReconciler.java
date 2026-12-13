@@ -28,7 +28,7 @@ public class PropertiesReconciler extends PresentationReconciler {
 	public void install(ITextViewer viewer) {
 		super.install(viewer);
 
-		listener = event -> {
+		listener = _ -> {
 			updateRule();
 			viewer.invalidateTextPresentation();
 		};

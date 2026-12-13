@@ -26,7 +26,7 @@ public class PlaygroundPart {
 		GridLayoutFactory.fillDefaults().margins(5, 5).applyTo(parent);
 		modelText = WidgetFactory.text(SWT.BORDER).message("Type to make the part dirty")
 				.layoutData(GridDataFactory.fillDefaults().grab(true, false).create()).create(parent);
-		modelText.addModifyListener(e -> part.setDirty(true));
+		modelText.addModifyListener(_ -> part.setDirty(true));
 
 		LabelWithText labelWithText = new LabelWithText(parent, SWT.NONE);
 		labelWithText.setLabel("Custom widget");

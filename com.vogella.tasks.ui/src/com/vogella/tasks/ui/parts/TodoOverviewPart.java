@@ -45,7 +45,7 @@ public class TodoOverviewPart {
 	public void createControls(Composite parent, EMenuService menuService) {
 		fillDefaults().numColumns(1).applyTo(parent);
 
-		button(SWT.PUSH).text("Load Data").onSelect(e -> update()).create(parent);
+		button(SWT.PUSH).text("Load Data").onSelect(_ -> update()).create(parent);
 		label(SWT.NONE).text("Number of tasks: ").layoutData(GridDataFactory.fillDefaults().grab(true, false).create())
 				.create(parent);
 
@@ -67,7 +67,7 @@ public class TodoOverviewPart {
 		colDescription.getColumn().setText("Description");
 
 		// after the viewer is instantiated
-		viewer.addSelectionChangedListener(event -> {
+		viewer.addSelectionChangedListener(_ -> {
 			IStructuredSelection selection = viewer.getStructuredSelection();
 			service.setSelection(selection.toList());
 		});

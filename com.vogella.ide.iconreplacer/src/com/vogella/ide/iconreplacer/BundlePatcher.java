@@ -10,7 +10,6 @@ import java.io.InputStreamReader;
 import java.lang.reflect.Type;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,7 +42,7 @@ public class BundlePatcher {
 
 		for (Map.Entry<String, List<String>> entry : mapping.entrySet()) {
 			String iconFileName = entry.getKey();
-			URL replacement = new URL(iconFolderUrl, iconFileName);
+			URL replacement = iconFolderUrl.toURI().resolve(iconFileName).toURL();
 
 			for (String targetPath : entry.getValue()) {
 				int slash = targetPath.indexOf('/');
@@ -54,7 +53,7 @@ public class BundlePatcher {
 				String iconPath = targetPath.substring(slash + 1);
 
 				replacementsByBundle
-						.computeIfAbsent(bsn, k -> new HashMap<>())
+						.computeIfAbsent(bsn, _ -> new HashMap<>())
 						.put(iconPath, replacement);
 			}
 		}

@@ -29,7 +29,7 @@ public class TaskCodeMining extends LineHeaderCodeMining {
 	
 	@Override
 	public Consumer<MouseEvent> getAction() {
-		return r->showMessageDialog();
+		return _ -> showMessageDialog();
 	}
 
 	private void showMessageDialog() {

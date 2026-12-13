@@ -1,10 +1,12 @@
 package com.vogella.adapters;
 
+import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.views.properties.IPropertyDescriptor;
 import org.eclipse.ui.views.properties.IPropertySource;
 import org.eclipse.ui.views.properties.TextPropertyDescriptor;
 
 import com.vogella.tasks.model.Task;
+import com.vogella.tasks.model.TaskService;
 
 public class TodoPropertySource implements IPropertySource {
 
@@ -53,6 +55,11 @@ public class TodoPropertySource implements IPropertySource {
 		}
 		if (Task.FIELD_DESCRIPTION.equals(id)) {
 			task.setDescription(s);
+		}
+		// the viewer holds a copy of the task, so pass the change to the service
+		TaskService taskService = PlatformUI.getWorkbench().getService(TaskService.class);
+		if (taskService != null) {
+			taskService.update(task);
 		}
 	}
 

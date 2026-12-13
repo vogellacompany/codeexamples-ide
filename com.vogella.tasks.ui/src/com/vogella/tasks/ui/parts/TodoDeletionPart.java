@@ -8,12 +8,10 @@ import jakarta.inject.Inject;
 import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.jface.viewers.ArrayContentProvider;
 import org.eclipse.jface.viewers.ComboViewer;
-import org.eclipse.jface.viewers.IStructuredSelection;
 import org.eclipse.jface.viewers.LabelProvider;
 import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.swt.SWT;
-import org.eclipse.swt.events.SelectionAdapter;
-import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.events.SelectionListener;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Composite;
@@ -44,25 +42,19 @@ public class TodoDeletionPart {
 		taskService.consume(this::updateViewer);
 
 		Button button = new Button(parent, SWT.PUSH);
-		button.addSelectionListener(new SelectionAdapter() {
-			@Override
-			public void widgetSelected(SelectionEvent e) {
-				IStructuredSelection selection = viewer.getStructuredSelection();
-				if (!selection.isEmpty()) {
-					Task firstElement = (Task) selection.getFirstElement();
-					taskService.delete(firstElement.getId());
-					taskService.consume(TodoDeletionPart.this::updateViewer);
-				}
-
+		button.addSelectionListener(SelectionListener.widgetSelectedAdapter(_ -> {
+			if (viewer.getStructuredSelection().getFirstElement() instanceof Task task) {
+				taskService.delete(task.getId());
+				taskService.consume(this::updateViewer);
 			}
-		});
+		}));
 		button.setText("Delete selected");
 	}
 
 	private void updateViewer(List<Task> todos) {
 		viewer.setInput(todos);
 		if (!todos.isEmpty()) {
-			viewer.setSelection(new StructuredSelection(todos.get(0)));
+			viewer.setSelection(new StructuredSelection(todos.getFirst()));
 		}
 	}
 

@@ -1,4 +1,5 @@
 package com.vogella.ide.editor.tasks;
+
 import static com.vogella.ide.editor.tasks.Util.getActiveEditor;
 
 import java.util.Arrays;
@@ -23,28 +24,32 @@ public class DependentTodoContentAssistProcessor implements IContentAssistProces
 	public ICompletionProposal[] computeCompletionProposals(ITextViewer viewer, int offset) {
 		IDocument document = viewer.getDocument();
 		IEditorPart activeEditor = getActiveEditor();
-			
+
 		if (activeEditor != null) {
 			IEditorInput editorInput = activeEditor.getEditorInput();
 			IResource adapter = editorInput.getAdapter(IResource.class);
+			if (adapter == null) {
+				// file outside the workspace
+				return new ICompletionProposal[0];
+			}
 			IContainer parent = adapter.getParent();
 			try {
 				int lineOfOffset = document.getLineOfOffset(offset);
 				int lineOffset = document.getLineOffset(lineOfOffset);
 
 				String lineProperty = document.get(lineOffset, offset - lineOffset);
-				// Content assist should only be used in the dependent line
+				// content assist is only offered in the dependent line
 				if (lineProperty.startsWith("Dependent:")) {
 					IResource[] members = parent.members();
 					
-					// Only take resources, which have the "tasks" file extension and skip the current resource itself
-					return Arrays.asList(members).stream().filter(
+					// only take resources with the "tasks" file extension and skip the current resource
+					return Arrays.stream(members).filter(
 							res -> !adapter.getName().equals(res.getName()) && "tasks".equals(res.getFileExtension()))
 							.map(res -> new CompletionProposal(res.getName(), offset, 0, res.getName().length()))
 							.toArray(ICompletionProposal[]::new);
 				}
 			} catch (CoreException | BadLocationException e) {
-				// ignore here and just continue
+				// no proposals in this case
 			}
 		}
 		return new ICompletionProposal[0];

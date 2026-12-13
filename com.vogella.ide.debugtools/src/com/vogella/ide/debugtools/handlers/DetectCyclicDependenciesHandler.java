@@ -267,7 +267,7 @@ public class DetectCyclicDependenciesHandler {
             reverseGraph = new HashMap<>();
             for (Map.Entry<String, Map<String, String>> entry : dependencyGraph.entrySet()) {
                 for (String target : entry.getValue().keySet()) {
-                    reverseGraph.computeIfAbsent(target, k -> new HashSet<>()).add(entry.getKey());
+                    reverseGraph.computeIfAbsent(target, _ -> new HashSet<>()).add(entry.getKey());
                 }
             }
         }
@@ -357,7 +357,7 @@ public class DetectCyclicDependenciesHandler {
             } else {
                 for (String next : dependencyGraph.get(node).keySet()) {
                     if (component.contains(next)) {
-                        blockedBy.computeIfAbsent(next, k -> new HashSet<>()).add(node);
+                        blockedBy.computeIfAbsent(next, _ -> new HashSet<>()).add(node);
                     }
                 }
             }
