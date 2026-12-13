@@ -78,11 +78,17 @@ public class TransientTaskServiceImpl implements TaskService {
 
 	// Example data, change if you like
 	private List<Task> createTestData() {
-		List<Task> list = List.of(create("Application model", "Dynamics"),
-				create("Application model", "Flexible and extensible"), create("DI", "@Inject as programming mode"),
-				create("OSGi", "Services"), create("SWT", "Widgets"), create("JFace", "Especially Viewers!"),
-				create("CSS Styling", "Style your application"), create("Eclipse services", "Selection, model, Part"),
-				create("Renderer", "Different UI toolkit"), create("Compatibility Layer", "Run Eclipse 3.x"));
+		List<Task> list = List.of(
+				create("Book the venue", "Space for 50 guests and a stage"),
+				create("Send the invitations", "Committers, users and friends"),
+				create("Order the pizza", "Include vegetarian options"),
+				create("Bake the Eclipse cake", "With a moon on top"),
+				create("Prepare the demo", "Show the new tasks editor"),
+				create("Record the demo video", "Backup for the live demo"),
+				create("Create the playlist", "No elevator music"),
+				create("Design the stickers", "One for every laptop"),
+				create("Check the projector", "Bring a spare cable"),
+				create("Thank the contributors", "Mention everyone by name"));
 		return new ArrayList<>(list);
 	}
 

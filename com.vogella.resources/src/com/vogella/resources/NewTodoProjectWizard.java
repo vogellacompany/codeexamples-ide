@@ -59,8 +59,8 @@ public class NewTodoProjectWizard extends Wizard implements INewWizard {
                 project.create(monitor);
                 project.open(monitor);
 
-                createTaskFile(project, "Training.tasks", "1", "", monitor);
-                createTaskFile(project, "Training2.tasks", "2", "Training.tasks", monitor);
+                createTaskFile(project, "Training.tasks", "1", "Book the venue", "", monitor);
+                createTaskFile(project, "Training2.tasks", "2", "Send the invitations", "Training.tasks", monitor);
             }
         });
         projectCreationJob.schedule();
@@ -68,12 +68,12 @@ public class NewTodoProjectWizard extends Wizard implements INewWizard {
         return true;
     }
 
-    private void createTaskFile(IContainer container, String fileName, String id, String dependent, IProgressMonitor monitor) throws CoreException {
+    private void createTaskFile(IContainer container, String fileName, String id, String summary, String dependent, IProgressMonitor monitor) throws CoreException {
         IFile todoFile = container.getFile(IPath.fromOSString(fileName));
         String content = """
                 ID: %s
-                Summary: Created by project task wizard
-                Dependent: %s""".formatted(id, dependent);
+                Summary: %s
+                Dependent: %s""".formatted(id, summary, dependent);
         todoFile.create(content.getBytes(StandardCharsets.UTF_8), IResource.NONE, monitor);
     }
 
