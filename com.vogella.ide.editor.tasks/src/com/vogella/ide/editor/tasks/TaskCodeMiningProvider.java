@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import org.eclipse.core.runtime.ILog;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.jface.text.BadLocationException;
 import org.eclipse.jface.text.IDocument;
@@ -22,7 +23,7 @@ public class TaskCodeMiningProvider implements ICodeMiningProvider {
 			try {
 				minings.add(new TaskCodeMining(0, document, this));
 			} catch (BadLocationException e) {
-				e.printStackTrace();
+				ILog.get().error("Could not create the code mining", e);
 			}
 			return minings;
 		});

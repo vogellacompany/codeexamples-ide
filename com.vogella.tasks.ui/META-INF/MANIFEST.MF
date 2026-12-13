@@ -25,10 +25,7 @@ Import-Package: com.vogella.tasks.events,
  com.vogella.tasks.model,
  jakarta.annotation;version="[2.1.0,4.0.0)",
  jakarta.inject;version="[2.0.0,3.0.0)",
- org.osgi.service.component.annotations;version="[1.3.0,2.0.0)";resolution:=optional,
  org.osgi.service.event
 Automatic-Module-Name: com.vogella.tasks.ui
 Bundle-ActivationPolicy: lazy
 Model-Fragment: fragment.e4xmi
-Service-Component: OSGI-INF/com.vogella.tasks.ui.parts.MeinServerConnection.xml,
- OSGI-INF/com.vogella.tasks.ui.parts.ServerConnection.xml

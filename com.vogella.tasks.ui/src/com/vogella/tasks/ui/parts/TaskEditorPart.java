@@ -7,7 +7,6 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import jakarta.inject.Inject;
 
-import org.eclipse.core.databinding.Binding;
 import org.eclipse.core.databinding.DataBindingContext;
 import org.eclipse.core.databinding.beans.typed.BeanProperties;
 import org.eclipse.core.databinding.observable.value.IObservableValue;
@@ -36,7 +35,7 @@ public class TaskEditorPart {
 	private Button btnDone;
 
 	// define a new field
-	private java.util.Optional<Task> task = java.util.Optional.ofNullable(null);
+	private java.util.Optional<Task> task = java.util.Optional.empty();
 
 	// observable placeholder for a task
 	private WritableValue<Task> observableTodo = new WritableValue<>();
@@ -70,11 +69,8 @@ public class TaskEditorPart {
 
 		labelFactory.text("Due Date").create(parent);
 
-		// Factory planned for 2020-12 release
-		// https://bugs.eclipse.org/bugs/show_bug.cgi?id=567110
-
-		dateTime = new DateTime(parent, SWT.BORDER);
-		dateTime.setLayoutData(gdFactory.align(SWT.FILL, SWT.CENTER).grab(false, false).create());
+		dateTime = WidgetFactory.dateTime(SWT.BORDER)
+				.layoutData(gdFactory.align(SWT.FILL, SWT.CENTER).grab(false, false).create()).create(parent);
 
 		labelFactory.text("").create(parent);
 
@@ -98,14 +94,11 @@ public class TaskEditorPart {
 			fields.forEach((k, v) -> dbc.bindValue(v, BeanProperties.value(k).observeDetail(observableTodo)));
 
 			// set a dirty state if one of the bindings is changed
-			dbc.getBindings().forEach(item -> {
-				Binding binding = item;
-				binding.getTarget().addChangeListener(e -> {
-					if (!pauseDirtyListener && part != null) { //
-						part.setDirty(true);
-					}
-				});
-			});
+			dbc.getBindings().forEach(binding -> binding.getTarget().addChangeListener(_ -> {
+				if (!pauseDirtyListener && part != null) {
+					part.setDirty(true);
+				}
+			}));
 		}
 	}
 

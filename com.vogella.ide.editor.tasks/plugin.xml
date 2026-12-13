@@ -36,12 +36,6 @@
             id="com.vogella.ide.editor.tasks.settings"
             label="Tasks settings">
       </themeElementCategory>
-      <colorDefinition
-            categoryId="com.vogella.ide.editor.tasks.settings"
-            id="com.vogella.ide.editor.tasks.key2"
-            label="Task Description Color"
-            value="0,255,0">
-      </colorDefinition>
    </extension>
    <extension
       point="org.eclipse.ui.genericeditor.contentAssistProcessors">

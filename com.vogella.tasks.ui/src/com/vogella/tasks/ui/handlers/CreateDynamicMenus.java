@@ -1,5 +1,5 @@
 
-package com.vogella.nattable.parts;
+package com.vogella.tasks.ui.handlers;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ public class CreateDynamicMenus {
 	@AboutToShow
 	public void aboutToShow(List<MMenuElement> items, EModelService modelService) {
 		MDirectMenuItem createModelElement = modelService.createModelElement(MDirectMenuItem.class);
-		createModelElement.setLabel("Tuet");
+		createModelElement.setLabel("Dynamic entry");
 		items.add(createModelElement);
 	}
 

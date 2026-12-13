@@ -1,8 +1,8 @@
 package com.vogella.ide.editor.tasks;
 
-import java.util.Arrays;
 import java.util.List;
 
+import org.eclipse.core.runtime.ILog;
 import org.eclipse.jface.text.BadLocationException;
 import org.eclipse.jface.text.IDocument;
 import org.eclipse.jface.text.ITextViewer;
@@ -14,7 +14,7 @@ import org.eclipse.jface.text.contentassist.IContextInformationValidator;
 
 public class TodoPropertiesContentAssistProcessor implements IContentAssistProcessor {
 
-    public static final List<String> PROPOSALS = Arrays.asList( "ID:", "Summary:", "Description:", "Done:", "Duedate:", "Dependent:");
+    public static final List<String> PROPOSALS = List.of("ID:", "Summary:", "Description:", "Done:", "Duedate:", "Dependent:");
 
 
 	@Override
@@ -35,7 +35,7 @@ public class TodoPropertiesContentAssistProcessor implements IContentAssistProce
 					.map(proposal -> new CompletionProposal(proposal, lineOffset, lineTextLenght, proposal.length()))
 					.toArray(ICompletionProposal[]::new);
 		} catch (BadLocationException e) {
-			e.printStackTrace();
+			ILog.get().error("Could not compute the property proposals", e);
 		}
 		return new ICompletionProposal[0];
 	}

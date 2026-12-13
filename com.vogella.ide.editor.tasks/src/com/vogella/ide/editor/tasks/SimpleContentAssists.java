@@ -1,8 +1,9 @@
 package com.vogella.ide.editor.tasks;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.stream.Stream;
 
+import org.eclipse.jface.text.BadLocationException;
+import org.eclipse.jface.text.IDocument;
 import org.eclipse.jface.text.ITextViewer;
 import org.eclipse.jface.text.contentassist.CompletionProposal;
 import org.eclipse.jface.text.contentassist.ICompletionProposal;
@@ -15,12 +16,20 @@ public class SimpleContentAssists implements IContentAssistProcessor {
 
 	@Override
 	public ICompletionProposal[] computeCompletionProposals(ITextViewer viewer, int offset) {
-		String[] suggestions = { "public", "private", "protected", "class" };
-		List<ICompletionProposal> proposals = new ArrayList<>();
-		for (String suggestion : suggestions) {
-			proposals.add(new CompletionProposal(suggestion, offset, 0, suggestion.length()));
+		IDocument document = viewer.getDocument();
+		try {
+			int lineOffset = document.getLineInformationOfOffset(offset).getOffset();
+			String lineStart = document.get(lineOffset, offset - lineOffset);
+			// values are only offered directly after the key
+			if (!"Done:".equals(lineStart.strip())) {
+				return new ICompletionProposal[0];
+			}
+		} catch (BadLocationException e) {
+			return new ICompletionProposal[0];
 		}
-		return proposals.toArray(new ICompletionProposal[0]);
+		return Stream.of("true", "false")
+				.map(value -> new CompletionProposal(value, offset, 0, value.length()))
+				.toArray(ICompletionProposal[]::new);
 	}
 	@Override
 	public IContextInformation[] computeContextInformation(ITextViewer viewer, int offset) {

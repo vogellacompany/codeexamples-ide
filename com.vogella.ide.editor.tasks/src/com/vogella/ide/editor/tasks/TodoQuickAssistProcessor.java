@@ -1,98 +1,76 @@
 package com.vogella.ide.editor.tasks;
+
 import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
 
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.runtime.Adapters;
 import org.eclipse.core.runtime.CoreException;
+import org.eclipse.core.runtime.ILog;
 import org.eclipse.jface.text.IDocument;
+import org.eclipse.jface.text.TextUtilities;
 import org.eclipse.jface.text.contentassist.CompletionProposal;
 import org.eclipse.jface.text.contentassist.ICompletionProposal;
 import org.eclipse.jface.text.quickassist.IQuickAssistInvocationContext;
 import org.eclipse.jface.text.quickassist.IQuickAssistProcessor;
 import org.eclipse.jface.text.source.Annotation;
-import org.eclipse.ui.IEditorInput;
 import org.eclipse.ui.IEditorPart;
-import org.eclipse.ui.PlatformUI;
+import org.eclipse.ui.texteditor.MarkerAnnotation;
 
+/**
+ * Offers to add the properties which TodoMarkerDocumentSetup reports as missing.
+ */
 public class TodoQuickAssistProcessor implements IQuickAssistProcessor {
 
-    private static final String TODO_PROPERTY = "todoProperty";
+	private static final String TODO_PROPERTY = "todoProperty";
 
-    @Override
-    public boolean canAssist(IQuickAssistInvocationContext context) {
-        // Check if the quick assist can be triggered (e.g., there is a marker)
-		IDocument document = context.getSourceViewer().getDocument();
-        return document.getLength() > 0;
-    }
-
-
-    @Override
-    public ICompletionProposal[] computeQuickAssistProposals(IQuickAssistInvocationContext context) {
-        // Get the document and offset where the quick fix is triggered
-        int offset = context.getOffset();
-
-        // Get the active editor resource
-        IResource resource = getResourceFromEditor(context);
-        if (resource == null) {
-            return new ICompletionProposal[0];
-        }
-
-        try {
-            // Check for markers in the document
-            List<IMarker> markers = Arrays.asList(resource.findMarkers(IMarker.PROBLEM, true, IResource.DEPTH_INFINITE));
-            Optional<IMarker> todoMarker = markers.stream()
-                    .filter(m -> m.getAttribute(TODO_PROPERTY, "").isEmpty())
-                    .findFirst();
-
-            if (todoMarker.isPresent()) {
-                // Return a quick fix proposal to insert a "TODO property" in the document
-                String fixMessage = "Add missing TODO property";
-                return new ICompletionProposal[]{
-                        new CompletionProposal(fixMessage, offset, 0, fixMessage.length())
-                };
-            } else {
-                // Handle case when there is no marker needing a fix
-                return new ICompletionProposal[0];
-            }
-
-		} catch (CoreException e) {
-            e.printStackTrace();
-            return new ICompletionProposal[0];
-        }
-    }
-
-    @Override
-    public String getErrorMessage() {
-        return "Quick fix for TODO markers";
-    }
-
-	public IResource getResourceFromEditor(IQuickAssistInvocationContext context) {
-		// Get the active editor part
-		IEditorPart editor = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getActivePage().getActiveEditor();
-
-		if (editor != null) {
-			IEditorInput editorInput = editor.getEditorInput();
-			// Get the resource associated with the editor input (for example, a file
-			// resource)
-			return Adapters.adapt(editorInput, IResource.class);
-		}
-
-		return null;
-    }
+	@Override
+	public boolean canAssist(IQuickAssistInvocationContext context) {
+		return true;
+	}
 
 	@Override
 	public boolean canFix(Annotation annotation) {
-		return true;
-//		// Check if the marker can be fixed (based on its attributes)
-//		try {
-//			String todoProperty = annotation.getAttribute().getType(), "");
-//			return todoProperty != null && !todoProperty.isEmpty();
-//		} catch (CoreException e) {
-//			e.printStackTrace();
-//			return false;
-//		}
+		return annotation instanceof MarkerAnnotation markerAnnotation
+				&& !getMissingProperty(markerAnnotation.getMarker()).isEmpty();
+	}
+
+	@Override
+	public ICompletionProposal[] computeQuickAssistProposals(IQuickAssistInvocationContext context) {
+		IEditorPart editor = Util.getActiveEditor();
+		IResource resource = editor == null ? null : Adapters.adapt(editor.getEditorInput(), IResource.class);
+		if (resource == null) {
+			return new ICompletionProposal[0];
+		}
+		IDocument document = context.getSourceViewer().getDocument();
+		String text = document.get();
+		try {
+			return Arrays.stream(resource.findMarkers(IMarker.PROBLEM, true, IResource.DEPTH_ZERO))
+					.map(TodoQuickAssistProcessor::getMissingProperty)
+					// the markers are updated with a delay, so check the current text
+					.filter(property -> !property.isEmpty() && !text.contains(property))
+					.map(property -> createProposal(document, property))
+					.toArray(ICompletionProposal[]::new);
+		} catch (CoreException e) {
+			ILog.get().error("Could not read the markers of " + resource.getName(), e);
+			return new ICompletionProposal[0];
+		}
+	}
+
+	@Override
+	public String getErrorMessage() {
+		return null;
+	}
+
+	private static String getMissingProperty(IMarker marker) {
+		return marker.getAttribute(TODO_PROPERTY, "");
+	}
+
+	private static ICompletionProposal createProposal(IDocument document, String property) {
+		String text = document.get();
+		boolean needsNewLine = !text.isEmpty() && !text.endsWith("\n") && !text.endsWith("\r");
+		String insertion = (needsNewLine ? TextUtilities.getDefaultLineDelimiter(document) : "") + property + " ";
+		return new CompletionProposal(insertion, text.length(), 0, insertion.length(), null,
+				"Add missing property " + property, null, null);
 	}
 }

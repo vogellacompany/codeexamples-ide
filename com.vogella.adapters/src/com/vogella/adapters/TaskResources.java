@@ -18,7 +18,13 @@ public final class TaskResources {
 	}
 
 	public static IResource get(Task task) {
-		return RESOURCES.get(task.getId());
+		IResource resource = RESOURCES.get(task.getId());
+		if (resource != null && !resource.exists()) {
+			// the linked file was deleted, forget the stale handle
+			RESOURCES.remove(task.getId());
+			return null;
+		}
+		return resource;
 	}
 
 	public static void set(Task task, IResource resource) {

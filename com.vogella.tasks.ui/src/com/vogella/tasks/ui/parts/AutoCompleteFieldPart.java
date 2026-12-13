@@ -8,7 +8,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import jakarta.annotation.PostConstruct;
@@ -42,7 +41,7 @@ public class AutoCompleteFieldPart {
 
 		var combo = new Combo(parent, SWT.NONE);
 		var autoCompleteField = new AutoCompleteField(combo, new ComboContentAdapter());
-		combo.addModifyListener(e -> {
+		combo.addModifyListener(_ -> {
 			var dir = getPathWithoutFileName(combo.getText());
 			if (dir == null || dir.equals(lastDir) || !isDirectory(dir)) {
 				return;
@@ -67,7 +66,7 @@ public class AutoCompleteFieldPart {
 		});
 		contentProposal.setProposalAcceptanceStyle(ContentProposalAdapter.PROPOSAL_REPLACE);
 
-		WidgetFactory.button(SWT.PUSH).onSelect(e -> {
+		WidgetFactory.button(SWT.PUSH).onSelect(_ -> {
 			taskContentProposalProvider.setProposals(taskService.getAll());
 			contentProposal.refresh();
 			contentProposal.openProposalPopup();
@@ -123,6 +122,6 @@ public class AutoCompleteFieldPart {
 			var lastDirectory = parent == null || parent.getFileName() == null ? "" : parent.getFileName().toString();
 			return !lastDirectory.equals(".") && !path.getFileName().toString().startsWith(".")
 					&& Files.isDirectory(path);
-		}).map(Path::toString).collect(Collectors.toList());
+		}).map(Path::toString).toList();
 	}
 }
