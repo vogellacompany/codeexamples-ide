@@ -26,6 +26,7 @@
 ../com.vogella.ide.editor.gradle
 ../com.vogella.ide.editor.shell
 ../com.vogella.ide.editor.bytecode
+../com.vogella.jdt.quickfix
 ../com.vogella.ide.debugtools
 ../com.vogella.todo.tips
 

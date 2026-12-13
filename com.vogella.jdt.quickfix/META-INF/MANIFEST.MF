@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: JDT Quick Fix
+Bundle-SymbolicName: com.vogella.jdt.quickfix;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: vogella GmbH
+Automatic-Module-Name: com.vogella.jdt.quickfix
+Bundle-RequiredExecutionEnvironment: JavaSE-25
+Require-Bundle: org.eclipse.jdt.ui,
+ org.eclipse.jdt.core,
+ org.eclipse.core.runtime,
+ org.eclipse.jface,
+ org.eclipse.jface.text,
+ org.eclipse.ui
+Import-Package: com.vogella.tasks.model
