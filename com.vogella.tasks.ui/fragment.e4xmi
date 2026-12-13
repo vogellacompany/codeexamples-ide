@@ -6,7 +6,6 @@
   <fragments xsi:type="fragment:StringModelFragment" xmi:id="_IyVoYPl3Eeqqw-Y722VVrg" featurename="descriptors" parentElementId="xpath:/">
     <elements xsi:type="basic:PartDescriptor" xmi:id="_Re36sPl3Eeqqw-Y722VVrg" elementId="com.vogella.tasks.ui.partdescriptor.overview" label="Overview" bindingContexts="_fCvmEH2tEe6OsaNlBmbCdg" category="Task Management" closeable="true" contributionURI="bundleclass://com.vogella.tasks.ui/com.vogella.tasks.ui.parts.TodoOverviewPart">
       <tags>View</tags>
-      <handlers xmi:id="_JV3YEPzsEeqwRJXpuUN7UQ" elementId="com.vogella.tasks.ui.handler.0" contributionURI="bundleclass://com.vogella.tasks.ui/com.vogella.tasks.ui.handlers.ActiveWhenHandlerForPart"/>
       <menus xsi:type="menu:PopupMenu" xmi:id="_5k9zcPswEeqkSvBVXszopA" elementId="com.vogella.tasks.ui.popupmenu.table" label="Table">
         <children xsi:type="menu:HandledMenuItem" xmi:id="_9PHJ8PswEeqkSvBVXszopA" elementId="com.vogella.tasks.ui.handledmenuitem.popup.removetask" label="Remove task" command="_gHmqcH2vEe6OsaNlBmbCdg"/>
         <children xsi:type="menu:DirectMenuItem" xmi:id="_MU5uQP2rEeqgPJ3IUrdemw" elementId="com.vogella.tasks.ui.directmenuitem.openedit" label="Open edit" contributionURI="bundleclass://com.vogella.tasks.ui/com.vogella.tasks.ui.handlers.OpenEditorHandler"/>
